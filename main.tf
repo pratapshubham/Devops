@@ -25,9 +25,6 @@ resource "azurerm_storage_account" "shubham_storage" {
   account_replication_type = "LRS"
   account_kind             = "StorageV2"
   access_tier              = "Hot"
-
-  allow_blob_public_access = false
-  enable_https_traffic_only = true
 }
 
 resource "azurerm_storage_container" "shubham_container" {
