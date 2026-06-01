@@ -1,38 +1,18 @@
-terraform {
-  required_providers {
-    azurerm = {
-      version = "~> 4.0"
-      source  = "hashicorp/azurerm"
-    }
-  }
+module "resource_group" {
+  source   = "./modules/resource_group"
+  name     = var.resource_group_name
+  location = var.location
 }
 
-provider "azurerm" {
-  subscription_id = "4b90405d-d1a2-4204-9f53-3ecf881a4785"
-
-  features {}
+module "storage_account" {
+  source              = "./modules/storage_account"
+  name                = var.storage_account_name
+  resource_group_name = module.resource_group.name
+  location            = module.resource_group.location
 }
 
-resource "azurerm_resource_group" "shubham_rg" {
-  name     = "shubham_rg"
-  location = "West Europe"
-}
-resource "azurerm_storage_account" "shubham_storage" {
-  name                     = "shubhamstacc001"
-  resource_group_name      = azurerm_resource_group.shubham_rg.name
-  location                 = azurerm_resource_group.shubham_rg.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-  account_kind             = "StorageV2"
-  access_tier              = "Hot"
-}
-
-resource "azurerm_storage_container" "shubham_container" {
-  name                  = "tfstate"
-  storage_account_name  = azurerm_storage_account.shubham_storage.name
-  container_access_type = "private"
-}
-resource "azurerm_resource_group" "shubham_rg_net" {
-  name     = "shubham_rg_vnet"
-  location = "West Europe"
+module "storage_container" {
+  source               = "./modules/storage_container"
+  name                 = var.storage_container_name
+  storage_account_name = module.storage_account.name
 }
