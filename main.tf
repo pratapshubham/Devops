@@ -12,7 +12,7 @@ module "storage_account" {
 }
 
 module "storage_container" {
-  source               = "./modules/storage_container"
-  name                 = var.storage_container_name
-  storage_account_name = module.storage_account.name
+  source              = "./modules/storage_container"
+  name                = var.storage_container_name
+  storage_account_id  = module.storage_account.id
 }

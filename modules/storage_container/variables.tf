@@ -3,7 +3,7 @@ variable "name" {
   type        = string
 }
 
-variable "storage_account_name" {
-  description = "Storage account name for the container."
+variable "storage_account_id" {
+  description = "Storage account ID for the container."
   type        = string
 }
